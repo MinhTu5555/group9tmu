@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Tokusatsu Shop</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <section id="header">
+    <a href="index.html"><img src="logo.png" class="logo" alt="Tokusatsu Shop"></a>
+    <div><ul id="navbar">
+      <li><a href="index.html">Home</a></li><li><a href="product.html">Products</a></li>
+      <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+    </ul></div>
+  </section>
+  <main class="content-wrap">
+    <div class="page-title"><h1>Checkout</h1><p>Delivery information and order confirmation.</p></div>
+    <div class="checkout-layout">
+      <form id="checkout-form" class="checkout-form">
+        <h2>Customer information</h2>
+        <label>Name<input name="name" required autocomplete="name" placeholder="Nguyễn Văn A"></label>
+        <label>Number phone<input name="phone" required type="tel" pattern="[0-9+ ]{9,15}" placeholder="09xxxxxxxx"></label>
+        <label>Email<input name="email" type="email" placeholder="email@example.com"></label>
+        <label>Delivery address<textarea name="address" required rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea></label>
+        <label>Payment methods
+          <select name="payment" required>
+            <option value="COD">Cash on delivery</option>
+            <option value="Bank transfer">Bank transfer (manual confirmation)</option>
+          </select>
+        </label>
+        <label>Note<textarea name="note" rows="2"></textarea></label>
+        <button class="shop-btn" type="submit">Order confirmation</button>
+        <p class="small-note">The demo is not yet connected to a bank or payment gateway, and orders are not being sent to the store..</p>
+      </form>
+      <aside class="summary-box">
+        <h2>Your order</h2>
+        <div id="checkout-summary"></div>
+      </aside>
+    </div>
+    <div id="order-result" class="order-success" hidden></div>
+  </main>
+  <section id="footer" class="section-p1"><div class="mes"><p><strong>Tokusatsu Shop</strong></p></div><div class="col"><h4>Contact</h4><p>tokusatsushopvnhanoi@gmail.com</p></div></section>
+  <script src="script.js"></script>
+</body>
+</html>
