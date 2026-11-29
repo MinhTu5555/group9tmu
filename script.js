@@ -129,7 +129,7 @@ function renderCart() {
         ${items.map(p => `
           <div class="cart-row">
             <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/150x150?text=No+image'">
-            <div><h3>${p.name}</h3><p>${formatMoney(p.price)}</p><button class="remove-btn" onclick="removeItem('${p.id}')">Xóa</button></div>
+            <div><h3>${p.name}</h3><p>${formatMoney(p.price)}</p><button class="remove-btn" onclick="removeItem('${p.id}')">Delete</button></div>
             <div class="qty-control">
               <button onclick="changeQuantity('${p.id}',-1)" aria-label="Giảm">-</button>
               <span>${p.quantity}</span>
@@ -187,9 +187,9 @@ function setupCheckout() {
     const result = document.getElementById("order-result");
     result.hidden = false;
     result.innerHTML = `<h2>Order placed successfully!</h2>
-      <p>Mã đơn: <strong>${order.code}</strong></p>
-      <p>Cảm ơn ${escapeText(customer.name)}. This order is only saved in your browser; the store has not yet received a notification.</p>
-      <p>Tổng tiền: <strong>${formatMoney(order.total)}</strong></p>
+      <p>Order Code: <strong>${order.code}</strong></p>
+      <p>Thank you ${escapeText(customer.name)}. This order is only saved in your browser; the store has not yet received a notification.</p>
+      <p>Total amount: <strong>${formatMoney(order.total)}</strong></p>
       <a class="shop-btn" href="product.html">Continue shopping</a>`;
   });
 }
