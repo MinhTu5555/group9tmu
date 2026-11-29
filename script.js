@@ -35,7 +35,7 @@ function addToCart(id, quantity = 1) {
   if (found) found.quantity += quantity;
   else cart.push({ id, quantity });
   saveCart(cart);
-  alert("Đã thêm " + product.name + " vào giỏ hàng.");
+  alert("Added " + product.name + " on cart.");
 }
 function cartProducts() {
   return getCart().map(item => {
@@ -140,8 +140,8 @@ function renderCart() {
       </div>
       <aside class="summary-box">
         <h2>Cart totals</h2>
-        <div class="summary-line"><span>Tạm tính</span><strong>${formatMoney(totalPrice())}</strong></div>
-        <div class="summary-line"><span>Vận chuyển</span><span>Contact for confirmation</span></div>
+        <div class="summary-line"><span>Provisional</span><strong>${formatMoney(totalPrice())}</strong></div>
+        <div class="summary-line"><span>Shipping</span><span>Contact for confirmation</span></div>
         <div class="summary-line summary-total"><span>Total amount</span><strong>${formatMoney(totalPrice())}</strong></div>
         <a class="shop-btn" href="checkout.html">Proceed to checkout</a>
       </aside>
